@@ -49,7 +49,6 @@ void ExempleGame::Init()
 
 		// BoxCollider
 		auto collider = obj1->AddComponent<ez::components::physics::BoxCollider>();
-		collider->SetListObject(m_scene->GetListObject());
 		collider->SetSize(obj1->GetSize());
 		//collider->Debug();
 		collider->isStatic = false;
@@ -103,7 +102,6 @@ void ExempleGame::Init()
 
 		// BoxCollider
 		auto collider = wall->AddComponent<ez::components::physics::BoxCollider>();
-		collider->SetListObject(m_scene->GetListObject());
 		collider->SetSize(wall->GetSize());
 		//collider->Debug();
 		collider->isStatic = true;
