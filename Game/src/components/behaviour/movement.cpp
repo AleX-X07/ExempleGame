@@ -43,5 +43,5 @@ void Movement::Update(float dt, systeme::Systeme& m_systeme)
 		normalized = dir.Normalize();
 	}
 
-	m_owner->GetTransform() += normalized * m_step;
+	m_owner->GetTransform().m_position += normalized * m_step;
 }

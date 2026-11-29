@@ -34,8 +34,8 @@ void ExempleGame::Init()
 	// Character
 	{
 		auto* obj1 = m_scene->AddObject("Obj");
-		obj1->GetTransform() = { 100,100 };
-		obj1->GetSize() = { 100,100 };
+		obj1->GetTransform().m_position = { 100,100 };
+		obj1->GetTransform().m_scale = { 100,100 };
 		obj1->SetOrder(10);
 
 		// Creating Components
@@ -49,8 +49,7 @@ void ExempleGame::Init()
 
 		// BoxCollider
 		auto collider = obj1->AddComponent<ez::components::physics::BoxCollider>();
-		collider->SetSize(obj1->GetSize());
-		//collider->Debug();
+		collider->SetSize(obj1->GetTransform().m_scale);
 		collider->isStatic = false;
 	}
 
@@ -72,10 +71,8 @@ void ExempleGame::Init()
 		back->SetOrder(0);
 
 		auto winSize = sf::Vector2f(GetWindow().getSize());
-		maths::TVecteur2<float >mathsWinSize = { winSize.x,winSize.y };
-		back->GetSize() = mathsWinSize;
-		auto res = mathsWinSize / 2.f;
-		back->GetTransform() = { res[0], res[1] };
+		back->GetTransform().m_scale = { winSize.x,winSize.y };
+		back->GetTransform().m_position = winSize / 2.f;
 
 		// Creating Components
 		// Render
@@ -90,10 +87,8 @@ void ExempleGame::Init()
 		wall->SetOrder(1);
 
 		auto winSize = sf::Vector2f(GetWindow().getSize());
-		maths::TVecteur2<float>mathsWinSize = { winSize.x,winSize.y };
-		wall->GetSize() = { 100,100 };
-		auto res = mathsWinSize / 2.f;
-		wall->GetTransform() = { res[0], res[1] };
+		wall->GetTransform().m_scale = { 100,100 };
+		wall->GetTransform().m_position = winSize / 2.f;
 
 		// Creating Components
 		// Render
@@ -102,8 +97,7 @@ void ExempleGame::Init()
 
 		// BoxCollider
 		auto collider = wall->AddComponent<ez::components::physics::BoxCollider>();
-		collider->SetSize(wall->GetSize());
-		//collider->Debug();
+		collider->SetSize(wall->GetTransform().m_scale);
 		collider->isStatic = true;
 	}
 
@@ -134,12 +128,13 @@ void ExempleGame::Init()
 void ExempleGame::Update(float dt, systeme::Systeme& m_systeme)
 {
 	Game::Update(dt,m_systeme);
+	if (m_systeme.m_input.IsKeyPressed(sf::Keyboard::Key::G))
+	{
+		auto obj = GetScene("Test")->GetObject("Obj");
+	}
 }
 
 void ExempleGame::Render(sf::RenderWindow& m_window)
 {
 	Game::Render(m_window);
-	ImGui::Begin("Ma fenetre");
-	ImGui::Text("Hello ImGui !");
-	ImGui::End();
 }
