@@ -49,7 +49,7 @@ void ExempleGame::Init()
 
 		// BoxCollider
 		auto collider = obj1->AddComponent<ez::components::physics::BoxCollider>();
-		collider->SetSize(obj1->GetTransform().m_scale);
+		//collider->SetScale(obj1->GetTransform().m_scale);
 		collider->isStatic = false;
 	}
 
@@ -97,41 +97,18 @@ void ExempleGame::Init()
 
 		// BoxCollider
 		auto collider = wall->AddComponent<ez::components::physics::BoxCollider>();
-		collider->SetSize(wall->GetTransform().m_scale);
+		//collider->SetScale(wall->GetTransform().m_scale);
 		collider->isStatic = true;
 	}
 
 	//// Test math
+	
 	// //Vecteur
-	maths::TVecteur<float,2> testvec = { 1,1 };
-	maths::TVecteur2<float> test2 = { 4,2 };
-
-	maths::TVecteur3<float> vec1 = { 1,2,23 };
-
-	//maths::TVecteur3<float> test3 = { 3,-3,1 };
-	//maths::TVecteur3<float> test4 = { 4,9,2 };
-
-	// Matrix
-	maths::TMatrix<float, 2,2> test = {
-		{1,2},
-		{2,4}
-	};
-
-	std::cout << vec1 << std::endl;
-
-	maths::TVecteur3<float> axe = { 1,1,1 };
-	auto res = vec1.Rotate(30.f, axe);
-
-	std::cout << res << std::endl;
 }
 
 void ExempleGame::Update(float dt, systeme::Systeme& m_systeme)
 {
 	Game::Update(dt,m_systeme);
-	if (m_systeme.m_input.IsKeyPressed(sf::Keyboard::Key::G))
-	{
-		auto obj = GetScene("Test")->GetObject("Obj");
-	}
 }
 
 void ExempleGame::Render(sf::RenderWindow& m_window)
