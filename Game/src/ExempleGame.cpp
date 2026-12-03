@@ -20,7 +20,6 @@ ExempleGame::ExempleGame(sf::RenderWindow& window) : Game(window)
 
 ExempleGame::~ExempleGame()
 {
-	Game::~Game();
 }
 
 void ExempleGame::Init()
@@ -49,7 +48,6 @@ void ExempleGame::Init()
 
 		// BoxCollider
 		auto collider = obj1->AddComponent<ez::components::physics::BoxCollider>();
-		//collider->SetScale(obj1->GetTransform().m_scale);
 		collider->isStatic = false;
 	}
 
@@ -97,13 +95,8 @@ void ExempleGame::Init()
 
 		// BoxCollider
 		auto collider = wall->AddComponent<ez::components::physics::BoxCollider>();
-		//collider->SetScale(wall->GetTransform().m_scale);
 		collider->isStatic = true;
 	}
-
-	//// Test math
-	
-	// //Vecteur
 }
 
 void ExempleGame::Update(float dt, systeme::Systeme& m_systeme)
