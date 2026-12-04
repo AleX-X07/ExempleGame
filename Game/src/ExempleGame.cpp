@@ -8,7 +8,7 @@
 #include <ez/components/graphics/renderer.h>
 #include <ez/components/graphics/camera.h>
 
-#include <ez/components/physics/boxcollider.h>
+#include <ez/components/physics/2D/BoxCollider2D.h>
 
 #include <components/behaviour/movement.h>
 
@@ -47,7 +47,7 @@ void ExempleGame::Init()
 		movement->SetInput(sf::Keyboard::Key::Z, sf::Keyboard::Key::Q, sf::Keyboard::Key::S, sf::Keyboard::Key::D);
 
 		// BoxCollider
-		auto collider = obj1->AddComponent<ez::components::physics::BoxCollider>();
+		auto collider = obj1->AddComponent<ez::components::physics::BoxCollider2D>();
 		collider->isStatic = false;
 	}
 
@@ -94,7 +94,7 @@ void ExempleGame::Init()
 		render->SetTexture("../Assets/Debug/red_block.png");
 
 		// BoxCollider
-		auto collider = wall->AddComponent<ez::components::physics::BoxCollider>();
+		auto collider = wall->AddComponent<ez::components::physics::BoxCollider2D>();
 		collider->isStatic = true;
 	}
 }
