@@ -5,6 +5,8 @@
 #include <IMGUI/imgui.h>
 #include <IMGUI/imgui-SFML.h>
 
+#include <ez/rendering/DrawRequest.h>
+
 #include <ez/components/graphics/renderer.h>
 #include <ez/components/graphics/camera.h>
 
