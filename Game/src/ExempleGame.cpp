@@ -120,7 +120,6 @@ void ExempleGame::Init()
 		
 		auto collider = ground->AddComponent<ez::components::physics::BoxCollider2D>();
 		collider->isStatic = true;
-		collider->debug = true;
 		collider->Restitution = 0.f;
 		collider->Mass = 0.f;
 	}
