@@ -26,6 +26,9 @@ ExempleGame::~ExempleGame()
 
 void ExempleGame::Init()
 {
+	// Window size
+	auto winSize = sf::Vector2f(GetWindow().getSize());
+	
 	// First Scene TestZone
 	AddScene("Test");
 
@@ -35,7 +38,7 @@ void ExempleGame::Init()
 	// Character
 	{
 		auto* obj1 = m_scene->AddObject("Obj");
-		obj1->GetTransform().m_position = { 100,100 };
+		obj1->GetTransform().m_position = { 100,-500 };
 		obj1->GetTransform().m_scale = { 100,100 };
 		obj1->SetOrder(10);
 
@@ -51,6 +54,8 @@ void ExempleGame::Init()
 		// BoxCollider
 		auto collider = obj1->AddComponent<ez::components::physics::BoxCollider2D>();
 		collider->isStatic = false;
+		collider->Mass = 10.f;
+		collider->Restitution = 0.5f;
 	}
 
 	// Camera
@@ -86,9 +91,8 @@ void ExempleGame::Init()
 
 		wall->SetOrder(1);
 
-		auto winSize = sf::Vector2f(GetWindow().getSize());
 		wall->GetTransform().m_scale = { 100,100 };
-		wall->GetTransform().m_position = winSize / 2.f;
+		wall->GetTransform().m_position = {100.f,100.f};
 
 		// Creating Components
 		// Render
@@ -97,7 +101,28 @@ void ExempleGame::Init()
 
 		// BoxCollider
 		auto collider = wall->AddComponent<ez::components::physics::BoxCollider2D>();
+		collider->isStatic = false;
+		collider->Mass = 10.f;
+		collider->Restitution = 0.5f;
+	}
+	
+	// Ground
+	{
+		auto ground = m_scene->AddObject("Wall");
+		
+		ground->SetOrder(1);
+		
+		ground->GetTransform().m_position = { -winSize.x,winSize.y };
+		ground->GetTransform().m_scale = { winSize.x * 4,100.f };
+		
+		auto render = ground->AddComponent<ez::components::graphics::Renderer>();
+		render->SetTexture("../Assets/Debug/red_block.png");
+		
+		auto collider = ground->AddComponent<ez::components::physics::BoxCollider2D>();
 		collider->isStatic = true;
+		collider->debug = true;
+		collider->Restitution = 0.f;
+		collider->Mass = 0.f;
 	}
 }
 
