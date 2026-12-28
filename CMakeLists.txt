@@ -6,8 +6,13 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 project(ExempleGame CXX)
 
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+
+# L'ordre compte : le moteur d'abord, puis le jeu
 add_subdirectory(EZ-Engine)
 add_subdirectory(Game)
 
-# F5 lance Game (et non ALL_BUILD) sous Visual Studio
-set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT Game)
+set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT ExempleGame)
+
+set_target_properties(EZEngine PROPERTIES FOLDER "1-Engine")
+set_target_properties(ExempleGame PROPERTIES FOLDER "2-Game")

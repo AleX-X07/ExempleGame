@@ -2,8 +2,8 @@
 
 #include <iostream>
 
-#include <IMGUI/imgui.h>
-#include <IMGUI/imgui-SFML.h>
+#include <imgui.h>
+#include <imgui-SFML.h>
 
 #include <ez/rendering/DrawRequest.h>
 
@@ -38,7 +38,7 @@ void ExempleGame::Init()
 	// Character
 	{
 		auto* obj1 = m_scene->AddObject("Obj");
-		obj1->GetTransform().m_position = { 100,-500 };
+		obj1->GetTransform().m_position = { 500,500 };
 		obj1->GetTransform().m_scale = { 100,100 };
 		obj1->SetOrder(10);
 
@@ -58,18 +58,6 @@ void ExempleGame::Init()
 		collider->Restitution = 0.5f;
 	}
 
-	// Camera
-	{
-		auto* camera = m_scene->AddObject("Camera");
-		auto cam = camera->AddComponent<ez::components::graphics::Camera>();
-
-		sf::Vector2f size(GetWindow().getSize());
-		auto target = m_scene->GetObject("Obj");
-
-		cam->SetCamera(size);
-		cam->SetTarget(target);
-	}
-
 	// Background
 	{
 		auto* back = m_scene->AddObject("Back");
@@ -84,45 +72,18 @@ void ExempleGame::Init()
 		auto render = back->AddComponent<ez::components::graphics::Renderer>();
 		render->SetTexture("../Assets/Debug/map.png");
 	}
-
-	// Wall
-	{
-		auto* wall = m_scene->AddObject("Wall");
-
-		wall->SetOrder(1);
-
-		wall->GetTransform().m_scale = { 100,100 };
-		wall->GetTransform().m_position = {100.f,100.f};
-
-		// Creating Components
-		// Render
-		auto render = wall->AddComponent<ez::components::graphics::Renderer>();
-		render->SetTexture("../Assets/Debug/red_block.png");
-
-		// BoxCollider
-		auto collider = wall->AddComponent<ez::components::physics::BoxCollider2D>();
-		collider->isStatic = false;
-		collider->Mass = 10.f;
-		collider->Restitution = 0.5f;
-	}
 	
-	// Ground
-	{
-		auto ground = m_scene->AddObject("Wall");
-		
-		ground->SetOrder(1);
-		
-		ground->GetTransform().m_position = { -winSize.x,winSize.y };
-		ground->GetTransform().m_scale = { winSize.x * 4,100.f };
-		
-		auto render = ground->AddComponent<ez::components::graphics::Renderer>();
-		render->SetTexture("../Assets/Debug/red_block.png");
-		
-		auto collider = ground->AddComponent<ez::components::physics::BoxCollider2D>();
-		collider->isStatic = true;
-		collider->Restitution = 0.f;
-		collider->Mass = 0.f;
-	}
+	// Test maths
+	
+	maths::TQuat<float> quat = {1 , 2, 3, 4};
+	maths::TQuat<float> quat2 = {5 , 6, 7, 8};
+	
+	auto res = quat * quat2;
+	auto res2 = quat2 * quat;
+	
+	std::cout << "Premier résultat : " << res << std::endl;
+	std::cout << "Deuxième résultat : " << res2 << std::endl;
+	
 }
 
 void ExempleGame::Update(float dt, systeme::Systeme& m_systeme)

@@ -1,18 +1,20 @@
-file(GLOB_RECURSE GAME_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
-file(GLOB_RECURSE GAME_HEADERS CONFIGURE_DEPENDS
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/*.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/*.inl)
+file(GLOB_RECURSE GAME_FILES CONFIGURE_DEPENDS
+    "src/*.cpp" "src/*.h" "src/*.hpp" "src/*.inl"
+    "include/*.h" "include/*.hpp" "include/*.inl"
+)
 
-add_executable(Game ${GAME_SOURCES} ${GAME_HEADERS})
+add_executable(ExempleGame ${GAME_FILES})
 
-source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR} FILES ${GAME_SOURCES} ${GAME_HEADERS})
+target_include_directories(ExempleGame PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
 
-target_include_directories(Game PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(ExempleGame PRIVATE EZEngine)
 
-# EZ-Engine apporte SFML, ImGui, OpenGL et nlohmann json (dépendances PUBLIC)
-target_link_libraries(Game PRIVATE EZ-Engine)
+# Le jeu se lance depuis Game (la ou se trouve imgui.ini)
+set_target_properties(ExempleGame PROPERTIES
+    VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+)
 
-# Le debugger démarre dans Game/ : "../Assets/..." pointe vers ExempleGame/Assets
-set_target_properties(Game PROPERTIES
-    VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
+source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${GAME_FILES})
